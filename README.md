@@ -23,7 +23,7 @@ Ky projekt është një aplikacion konsole i shkruar në C++. Në të do të reg
 | [Zanë Hoxha] | [@zanahoxha69] | [shtimi i studentëve dhe notave, README] |
 | [Diar Bobani] | [@diarbobani] | [Shfaq studentet dhe notat e tyre] |
 | [Elena Beqiraj] | [@username3] | [Llogarit dhe shfaq mesataren e studenteve] |
-| [Ibadete Sefedini] | [@username1] | [Shaf studentin me notat me te mira] |
+| [Ibadete Sefedini] | [@username1] | [Shfaq studentin me notat me te mira] |
 
 ## Si ta ekzekutosh projektin
 
