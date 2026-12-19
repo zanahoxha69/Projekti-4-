@@ -2,13 +2,19 @@
 #include <string>
 #include <iomanip>
 using namespace std;
+
 // variablat mund te perdoren nga te gjithe pjestaret per te gjitha funksionet
 string emrat[30];
 int nota[30][4];
 int totali = 0;
 
-// Funksioni 1 Nga Zane Hoxha- Shto nje student 
+// Funksioni 1 Nga Zane Hoxha - Shto nje student
 void addStudent() {
+    if (totali >= 30) {
+        cout << "Nuk mund te shtohen me shume studente (maksimumi 30).\n";
+        return;
+    }
+
     cout << "Emri i studentit: ";
     cin >> emrat[totali];
 
@@ -18,8 +24,25 @@ void addStudent() {
     }
 
     totali++;
-}      // ky eshte funksioni i pare i programit me C++ nga Zane Hoxha
+}
 
+// Funksioni 2 Nga Diar Bobani - Shfaq te gjithe studentet dhe notat e tyre
+void showStudents() {
+    if (totali == 0) {
+        cout << "Nuk ka asnje student te regjistruar.\n";
+        return;
+    }
+
+    cout << "\n--- Lista e studenteve ---\n";
+    for (int i = 0; i < totali; i++) {
+        cout << i + 1 << ". " << emrat[i] << " | Notat: ";
+        for (int j = 0; j < 4; j++) {
+            cout << nota[i][j];
+            if (j < 3) cout << ", ";
+        }
+        cout << "\n";
+    }
+}
 
 // Funksioni 3 Nga Elena Beqiraj - Shfaq mesataren e te gjithe studenteve
 void showAverage() {
@@ -39,19 +62,20 @@ void showAverage() {
     }
 }
 
-
-int main(){
+int main() {
     int choice = -1;
     while (choice != 0) {
         cout << "\n1. Shto nje student";
-        cout<< "\n2. Shiko te gjithe studentet dhe notat e tyre";
-        cout<< "\n3. Shiko mesataren e studenteve";
-        cout<< "\n4. Shiko studentin me te mire";
-        cout<< "\n0. dil nga programi";
-        cout<< "\nChoice: ";
+        cout << "\n2. Shiko te gjithe studentet dhe notat e tyre";
+        cout << "\n3. Shiko mesataren e studenteve";
+        cout << "\n0. dil nga programi";
+        cout << "\nChoice: ";
         cin >> choice;
-       if (choice == 1) addStudent(); 
-       if (choice == 3) showAverage();
-}
 
+        if (choice == 1) addStudent();
+        if (choice == 2) showStudents();
+        if (choice == 3) showAverage();
+    }
+
+    return 0;
 }
