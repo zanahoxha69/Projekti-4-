@@ -19,11 +19,12 @@ void addStudent() {
     totali++;
 }      // ky eshte funksioni i pare i programit me C++ nga Zane Hoxha
 int main(){
-        int choice = -1;
+    int choice = -1;
     while (choice != 0) {
         cout << "\n1. Shto nje student";
         cout<< "\n2. Shiko te gjithe studentet dhe notat e tyre";
         cout<< "\n3. Shiko mesataren e studenteve";
+        cout<< "\n4. Shiko studentin me te mire";
         cout<< "\n0. dil nga programi";
         cout<< "\nChoice: ";
         cin >> choice;
