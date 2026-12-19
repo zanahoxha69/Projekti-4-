@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+#include <iomanip>
 using namespace std;
 // variablat mund te perdoren nga te gjithe pjestaret per te gjitha funksionet
 string emrat[30];
@@ -18,6 +19,27 @@ void addStudent() {
 
     totali++;
 }      // ky eshte funksioni i pare i programit me C++ nga Zane Hoxha
+
+
+// Funksioni 3 Nga Elena Beqiraj - Shfaq mesataren e te gjithe studenteve
+void showAverage() {
+    if (totali == 0) {
+        cout << "Nuk ka asnje student te regjistruar.\n";
+        return;
+    }
+
+    cout << "\n--- Mesatarja e studenteve ---\n";
+    for (int i = 0; i < totali; i++) {
+        int shuma = 0;
+        for (int j = 0; j < 4; j++) {
+            shuma += nota[i][j];
+        }
+        cout << emrat[i] << ": " << fixed << setprecision(2)
+             << shuma / 4.0 << "\n";
+    }
+}
+
+
 int main(){
     int choice = -1;
     while (choice != 0) {
@@ -29,6 +51,7 @@ int main(){
         cout<< "\nChoice: ";
         cin >> choice;
        if (choice == 1) addStudent(); 
+       if (choice == 3) showAverage();
 }
 
 }
